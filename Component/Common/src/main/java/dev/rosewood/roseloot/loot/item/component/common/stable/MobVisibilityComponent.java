@@ -66,7 +66,7 @@ public class MobVisibilityComponent implements LootItemComponent {
             registryKeySet = RegistrySet.keySetFromValues(RegistryKey.ENTITY_TYPE, entityTypes);
         }
 
-        float visibility = Math.max(Math.min(this.visbility != null ? this.visbility.getFloat(context) : 1.0f, 0.0f), 10.0f);
+        float visibility = Math.min(Math.max(this.visbility != null ? this.visbility.getFloat(context) : 1.0f, 0.0f), 10.0f);
 
         MobVisibility mobVisibility = MobVisibility.mobVisibility(registryKeySet, visibility);
         
